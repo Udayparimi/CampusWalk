@@ -1,0 +1,47 @@
+import logging
+import sqlite3
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+from core.database import initialize, read_map_routes
+from walks import LANDMARKS
+
+st.set_page_config(page_title="CampusWalk · CHRIST Central Campus", page_icon="👟", layout="centered")
+st.html(Path(__file__).with_name("style.css"))
+
+plan_page = st.Page("views/planner.py", title="Plan a walk", icon=":material/directions_walk:", default=True)
+record_page = st.Page("views/record.py", title="Record a walk", icon=":material/timer:", url_path="record")
+compare_page = st.Page("views/compare.py", title="Compare routes", icon=":material/bar_chart:", url_path="compare")
+db_page = st.Page("views/database.py", title="Walk database", icon=":material/database:", url_path="database")
+directory = st.Page("views/landmarks.py", title="Campus landmarks", icon=":material/location_on:", url_path="landmarks")
+page = st.navigation([plan_page, record_page, compare_page, directory, db_page])
+st.sidebar.title("CampusWalk")
+st.sidebar.caption("Plan your walk, compare routes or share a timing.")
+
+
+st.html("""<header class="walkhead"><div class="brandline">CHRIST · BENGALURU CENTRAL CAMPUS</div>
+<h1>CampusWalk</h1><p>Pick your campus stops, check the walk and plan your time.</p>
+<div class="track" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i></div></header>""")
+try:
+    if page.url_path == "landmarks":
+        # Keep the route when its widgets are off screen.
+        for key in ("route_start", "route_finish"):
+            if key in st.session_state:
+                st.session_state[key] = st.session_state[key]
+    else:
+        initialize()
+        routes = read_map_routes()
+        a, b = st.columns(2)
+        start = a.selectbox("Walk from", LANDMARKS, key="route_start")
+        mapped = set(routes.loc[routes.start == start, "finish"])
+        destinations = sorted((p for p in LANDMARKS if p != start), key=lambda p: p not in mapped)
+        if st.session_state.get("route_finish") not in destinations:
+            st.session_state.route_finish = destinations[0]
+        b.selectbox("Walk to", destinations, key="route_finish",
+                    format_func=lambda place: f"{place} · mapped" if place in mapped else place)
+    page.run()
+except (OSError, sqlite3.Error, pd.errors.DatabaseError):
+    logging.exception("CampusWalk storage error")
+    st.error("CampusWalk could not access its data. Check that the data folder is writable and try again.")

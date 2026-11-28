@@ -1,0 +1,50 @@
+.walkhead, .pass {
+    border-radius: 16px;
+    margin-bottom: .6rem;
+    overflow-wrap: anywhere;
+}
+.walkhead {
+    padding: clamp(1rem, 4vw, 1.7rem);
+    background: linear-gradient(110deg, #20382c, #304c35);
+    color: #f2f7e9;
+    border-bottom: 4px solid #a8ce69;
+}
+.brandline, .small {
+    font: 700 .73rem/1.5 system-ui, sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.walkhead h1, .pass h2 {
+    color: white;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    margin: .2rem 0;
+    padding: 0;
+}
+.walkhead h1 {font-size: clamp(2rem, 6vw, 3.4rem);}
+.walkhead p, .pass p {margin: .35rem 0;}
+.track {display: flex; align-items: center; width: 7rem; margin-top: .75rem;}
+.track i {border: 2px solid #d2eaa4; border-radius: 50%; width: 10px; height: 10px;}
+.track b {height: 2px; background: #d2eaa4; flex: 1;}
+.pass {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, auto);
+    background: #243e31;
+    color: #fff;
+    overflow: hidden;
+}
+.pass > div {padding: 1rem 1.25rem;}
+.pass h2 {font-size: clamp(2rem, 6vw, 3rem);}
+.stub {
+    display: grid;
+    align-content: center;
+    gap: .2rem;
+    color: #dff4ff;
+    background: #254454;
+    border-left: 2px dashed #83b3c9;
+}
+.stub strong {font-size: 1.55rem;}
+@media (max-width: 520px) {
+    .pass {grid-template-columns: 1fr;}
+    .stub {border-left: 0; border-top: 2px dashed #83b3c9;}
+}

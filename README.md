@@ -1,0 +1,76 @@
+# CampusWalk
+
+**Campus walking-time dashboard for CHRIST Bangalore Central Campus**  
+2 MCA B · Python Programming (MCA411-2) · Component 3
+
+CampusWalk answers “When should I leave for my next class?” Choose two landmarks to see their building areas on the university plan and open walking directions. Leave at estimates an arrival time. Arrive by works backwards and optionally allows extra minutes. Both time fields start empty.
+
+## Run locally
+
+Extract the submission ZIP. Open a terminal inside the folder containing `app.py`. Use Python 3.11 or newer; this project was tested with Python 3.14.
+
+```sh
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the local URL printed by Streamlit. Use the sidebar to switch between **Plan a walk**, **Record a walk**, **Compare routes**, **Campus landmarks**, and **Walk database**. On a small screen, the arrows in the top-left corner open the sidebar.
+
+## Data and database
+
+The database includes **54 checked Google Maps walking directions: 12 between named venues and 42 between a gate and six building reference points**. Each row in `data/map_routes.csv` has the distance, direction-specific time estimate, access warning, check date (28 November 2026), and a link to reproduce the search. Google Maps can revise its routes. Distances refer to venue pins and exclude travel to a particular classroom or floor.
+
+The planner uses the median of recorded walks for the selected direction when available. Otherwise it uses the published map estimate for that exact directional pair. Without either source it invites the first walk. CampusWalk stores student observations separately in SQLite. A new database contains zero invented walks. An upgrade preserves recorded walks and excludes legacy demo observations from the app.
+
+The **Campus landmarks** page lists 19 places with map links. Nine rows open map pins and ten open campus-specific searches. University references are included in data/landmarks.csv. These include general buildings and named venues within them. A measurement for the Knowledge Centre is attached to that venue; other Central Block entrances can have different walking distances.
+
+### Research sources and unresolved routes
+
+- [CHRIST campus map and facilities](https://christuniversity.in/uploads/event/Music%20for%20Harmony_20221110042553.pdf) identifies campus buildings, the gates and the UG Library next to Block I.
+- [Central Campus energy audit, facility overview](https://byc.christuniversity.in/uploads/activities/EnergyAuditReport-ChristCentralCampus-2024%20%282%29_20251006085646.pdf) documents the teaching blocks and Research Block.
+- [CHRIST auditorium circular](https://christuniversity.in/uploads/userfiles/Circular%20First%20Year%20Inauguration%202022_23_16Aug2022.pdf) and [KE Auditorium venue information](https://icplt.christuniversity.in/theme-concept-note/travel) identify the two distinct auditoriums.
+- The [OpenStreetMap Central Block footprint](https://www.openstreetmap.org/way/223373723) and [Auditorium Block footprint](https://www.openstreetmap.org/way/313393159) did not establish connected entrance points. The app uses both named venues and documented building reference points for Google Maps directions. Generic block searches that resolved to the university as a whole, a different campus, or ambiguous access points were excluded.
+- An organiser can add another sourced direction once its endpoints, walking distance and link are confirmed. No timing or distance has been inferred from the illustrations or building areas.
+
+## Two-minute viva demonstration
+
+1. In **Walk database**, check the connection and open a route's source link.
+2. Open **Plan a walk** and select **Knowledge Centre (Central Block) → KE Auditorium (Block IV)**. The checked walking route is 270 metres. Choose **Arrive by** and enter 10:00 AM. For that arrival, the 3-minute map estimate gives 9:57 AM before extra time. The reverse walking direction was separately reported as 4 minutes.
+3. Record a walk you actually timed. Return to the planner to see it use the observed median while still showing the mapped distance. The app shares only the landmarks, duration and date of each walk.
+4. Open **Compare routes** to compare mapped distances or recorded times. The departure calculation subtracts the duration (rounded up) and any extra minutes from the requested arrival time.
+
+## Project structure and lab concepts
+
+| File or folder | Role |
+| --- | --- |
+| `app.py`, `style.css`, `.streamlit/config.toml` | Streamlit navigation, shared route selector and theme |
+| `walks.py` | Campus landmarks, directional filtering and departure calculation |
+| `core/database.py` | Python DB-API, SQL queries, transactions and map data import (Lab 10) |
+| `views/record.py`, `views/database.py` | Streamlit forms connected to SQLite, data inspection and export (Lab 11) |
+| `views/planner.py`, `views/compare.py` | Streamlit layout, Pandas summaries and two Altair charts (Lab 9 visualisation concepts) |
+| `tests/test_campuswalk.py` | Database, calculation and Streamlit interaction tests |
+
+## Verification
+
+From the project folder run:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Tests use temporary database files. They cover concurrent initialization, persistence in a new process, validation, reverse directions, empty routes, midnight departures and the record-to-planner-to-graphs-to-database flow.
+
+## Submission and hosting
+
+Upload the contents of the extracted CampusWalk folder to the repository root, including the hidden .streamlit folder. The release contains public map data. On first launch the app creates its SQLite file and imports those routes. No API keys are needed. In Streamlit Community Cloud, select that repository, its branch and `app.py` (or `CampusWalk/app.py` if uploaded as a subfolder). Use the repository URL and deployed app URL for Classroom. The source CSV files are included in Git; the runtime database is excluded to keep real submissions out of source control.
+
+The local database persists as long as its file is retained. A hosted instance with temporary storage can lose new recordings when rebuilt. On a host with persistent storage, point `CAMPUSWALK_DB` to a writable file on that volume.
+
+## Block and gate measurements (28 November 2026)
+
+The 42 directions cover all ordered pairs among Main Gate, Blocks I to IV, Central Block and Auditorium Block. Each CSV row records the displayed distance, time, street names, access warning and a reproducible Google Maps walking link. Routes involving Block I use external streets. Entry doors and floor changes can affect the real distance. The official campus map groups Block III with Jonas Hall. The selected Block III listing is about 7 m from the Google Maps hostel pin at 12.9316458, 77.6063852. The competing pin lies about 82 m away. For Block IV, CHRIST identifies KE Auditorium inside the building, so the planner uses that named venue as its reference. Both points represent destinations and leave the exact entrance open.
+
+The seven coordinates and their source objects are in data/block_points.csv. Block I and Gate 1 use mapped nodes. Central Block, Auditorium Block and Block II use the mean of the distinct outer-ring vertices of their building footprint (closing vertex omitted). The planner uses their latitude and longitude to calculate an approximate straight-line distance rounded to the nearest ten metres. Departure time uses a recorded walk or the Google walking estimate.
+
+Sources include the [CHRIST student handbook, Main Gate / Gate 1](https://ncr.christuniversity.in/uploads/cmsmenu/Student%20Handbook%202025-26_For%20the%20website_20250723045801.pdf), [Convergence campus plan](https://christuniversity.in/uploads/activities/Convergence2023_20230318095505.pdf) and [OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright).

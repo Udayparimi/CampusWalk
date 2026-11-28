@@ -1,0 +1,8 @@
+block,lat,lon,reference,source_url
+Block I,12.9339929,77.6069283,Building pin,https://www.openstreetmap.org/node/2322747198
+Block II,12.9327734,77.6063341,Mean of outer footprint vertices,https://www.openstreetmap.org/relation/15517664
+Central Block,12.9345299,77.6058356,Mean of outer footprint vertices,https://www.openstreetmap.org/way/223373723
+Auditorium Block,12.9355665,77.6060502,Mean of outer footprint vertices,https://www.openstreetmap.org/way/313393159
+Main Gate,12.9363509,77.606312,Gate 1 pin,https://www.openstreetmap.org/node/10978495257
+Block III,12.9316665,77.6064496,Block III pin beside Jonas Hall,https://www.google.com/maps/search/?api=1&query=Block+III+pin+beside+Jonas+Hall&query_place_id=ChIJl5qYIq0VrjsR0MSGOLO9eMo
+Block IV,12.9320262,77.6058903,St. Kuriakose Elias Auditorium pin in Block IV,"https://www.google.com/maps/place/St.+Kuriakose+Elias+Auditorium,+Christ+University/data=!4m6!3m5!1s0x3bae15ad1166205d:0x664ef47863d67c7b!8m2!3d12.9320262!4d77.6058903!16s%2Fg%2F11f121_4j_"

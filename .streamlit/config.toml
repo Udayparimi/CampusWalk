@@ -1,0 +1,20 @@
+[theme]
+base = "dark"
+primaryColor = "#bddc74"
+backgroundColor = "#161b19"
+secondaryBackgroundColor = "#283530"
+textColor = "#f3f5eb"
+
+[theme.sidebar]
+backgroundColor = "#1b2821"
+secondaryBackgroundColor = "#314237"
+
+[client]
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+fileWatcherType = "poll"
+runOnSave = true
