@@ -63,7 +63,7 @@ Upload the contents of the extracted CampusWalk folder to the repository root, i
 
 The local database persists as long as its file is retained. A hosted instance with temporary storage can lose new recordings when rebuilt. On a host with persistent storage, point `CAMPUSWALK_DB` to a writable file on that volume.
 
-## Block and gate measurements (28 November 2026)
+## Block and gate measurements 
 
 The 42 directions cover all ordered pairs among Main Gate, Blocks I to IV, Central Block and Auditorium Block. Each CSV row records the displayed distance, time, street names, access warning and a reproducible Google Maps walking link. Routes involving Block I use external streets. Entry doors and floor changes can affect the real distance. The official campus map groups Block III with Jonas Hall. The selected Block III listing is about 7 m from the Google Maps hostel pin at 12.9316458, 77.6063852. The competing pin lies about 82 m away. For Block IV, CHRIST identifies KE Auditorium inside the building, so the planner uses that named venue as its reference. Both points represent destinations and leave the exact entrance open.
 
