@@ -1,7 +1,7 @@
 # CampusWalk
 
 **Campus walking-time dashboard for CHRIST Bangalore Central Campus**  
-2 MCA B · Python Programming (MCA411-2) · Component 3
+2 MCA A · Python Programming (MCA411-2) · Component 3
 
 CampusWalk answers “When should I leave for my next class?” Choose two landmarks to see their building areas on the university plan and open walking directions. Leave at estimates an arrival time. Arrive by works backwards and optionally allows extra minutes. Both time fields start empty.
 
