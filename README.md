@@ -5,6 +5,8 @@
 
 CampusWalk answers “When should I leave for my next class?” Choose two landmarks to see their building areas on the university plan and open walking directions. Leave at estimates an arrival time. Arrive by works backwards and optionally allows extra minutes. Both time fields start empty.
 
+Live Streamlit dashboard — campuswalk-christ-central.streamlit.app
+
 ## Run locally
 
 Extract the submission ZIP. Open a terminal inside the folder containing `app.py`. Use Python 3.11 or newer; this project was tested with Python 3.14.
@@ -33,12 +35,6 @@ The **Campus landmarks** page lists 19 places with map links. Nine rows open map
 - The [OpenStreetMap Central Block footprint](https://www.openstreetmap.org/way/223373723) and [Auditorium Block footprint](https://www.openstreetmap.org/way/313393159) did not establish connected entrance points. The app uses both named venues and documented building reference points for Google Maps directions. Generic block searches that resolved to the university as a whole, a different campus, or ambiguous access points were excluded.
 - An organiser can add another sourced direction once its endpoints, walking distance and link are confirmed. No timing or distance has been inferred from the illustrations or building areas.
 
-## Two-minute viva demonstration
-
-1. In **Walk database**, check the connection and open a route's source link.
-2. Open **Plan a walk** and select **Knowledge Centre (Central Block) → KE Auditorium (Block IV)**. The checked walking route is 270 metres. Choose **Arrive by** and enter 10:00 AM. For that arrival, the 3-minute map estimate gives 9:57 AM before extra time. The reverse walking direction was separately reported as 4 minutes.
-3. Record a walk you actually timed. Return to the planner to see it use the observed median while still showing the mapped distance. The app shares only the landmarks, duration and date of each walk.
-4. Open **Compare routes** to compare mapped distances or recorded times. The departure calculation subtracts the duration (rounded up) and any extra minutes from the requested arrival time.
 
 ## Project structure and lab concepts
 
