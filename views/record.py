@@ -1,4 +1,4 @@
-from datetime import date
+from core.database import campus_today
 import os
 
 import streamlit as st
@@ -16,7 +16,9 @@ else:
 with st.form(f"record_walk_{start}_{finish}", clear_on_submit=True):
     a, b = st.columns(2)
     minutes = a.number_input("Walking time (whole minutes)", 1, 240, value=None, placeholder="Enter minutes")
-    walked_on = b.date_input("Date walked", value=date.today(), max_value=date.today())
+    today = campus_today()
+    walked_on = b.date_input("Date walked", value=today, max_value=today,
+                             key=f"walk_date_{start}_{finish}")
     if st.form_submit_button("Save walk", type="primary"):
         if minutes is None or walked_on is None:
             st.warning("Enter the walking time and date before saving.")

@@ -50,6 +50,11 @@ try:
             st.session_state.route_finish = destinations[0]
         b.selectbox("Walk to", destinations, key="route_finish",
                     format_func=lambda place: f"{place} · mapped" if place in mapped else place)
+    if page.url_path != "landmarks":
+        if shared_storage:
+            st.caption("Shared database · Everyone with access can see recorded routes, minutes and dates.")
+        else:
+            st.caption("Private session · Walks disappear when the session ends. Export them from Walk database before leaving.")
     page.run()
 except (OSError, sqlite3.Error, pd.errors.DatabaseError):
     logging.exception("CampusWalk storage error")

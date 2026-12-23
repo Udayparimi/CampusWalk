@@ -7,7 +7,8 @@ from contextvars import ContextVar
 # The Streamlit script runs in a separate context for each session.
 session_database = ContextVar("session_database", default=None)
 from contextlib import closing
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +16,11 @@ import pandas as pd
 from walks import LANDMARKS
 
 DATA = Path(__file__).resolve().parent.parent / "data"
+
+
+def campus_today(now=None):
+    zone = ZoneInfo("Asia/Kolkata")
+    return (datetime.now(zone) if now is None else now.astimezone(zone)).date()
 
 
 def database_path():
@@ -74,7 +80,7 @@ def save_walk(start, finish, minutes, walked_on):
         raise ValueError("Choose two different campus landmarks.")
     if type(minutes) is not int or not 1 <= minutes <= 240:
         raise ValueError("Enter a whole number of minutes between 1 and 240.")
-    if type(walked_on) is not date or walked_on > date.today():
+    if type(walked_on) is not date or walked_on > campus_today():
         raise ValueError("Choose today or an earlier date.")
     with closing(connect()) as db, db:
         db.execute("INSERT INTO walks(start, finish, minutes, source, walked_on) VALUES (?, ?, ?, 'Recorded', ?)",

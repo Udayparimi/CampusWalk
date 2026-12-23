@@ -7,6 +7,10 @@ CampusWalk answers “When should I leave for my next class?” Choose two landm
 
 Live Streamlit dashboard — campuswalk-christ-central.streamlit.app
 
+## Before recording a walk
+
+Dates use Bengaluru time (Asia/Kolkata). An open form keeps the date you selected across midnight. The default database is temporary and private to one session. Refreshing or disconnecting can start a new session. Export your records from **Walk database** before leaving. Only use the shared database option on a trusted installation.
+
 ## Run locally
 
 Extract the submission ZIP. Open a terminal inside the folder containing `app.py`. Use Python 3.11 or newer; this project was tested with Python 3.14.
