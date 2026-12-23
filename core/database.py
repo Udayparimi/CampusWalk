@@ -2,6 +2,10 @@
 import csv
 import os
 import sqlite3
+from contextvars import ContextVar
+
+# The Streamlit script runs in a separate context for each session.
+session_database = ContextVar("session_database", default=None)
 from contextlib import closing
 from datetime import date
 from pathlib import Path
@@ -14,11 +18,11 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 
 
 def database_path():
-    return Path(os.environ.get("CAMPUSWALK_DB", DATA / "campuswalk.sqlite3"))
+    return session_database.get() or Path(os.environ.get("CAMPUSWALK_DB", DATA / "campuswalk.sqlite3"))
 
 
 def connect():
-    return sqlite3.connect(database_path(), timeout=10)
+    return sqlite3.connect(database_path(), timeout=60)
 
 
 def initialize():

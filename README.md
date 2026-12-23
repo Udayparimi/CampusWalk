@@ -61,7 +61,7 @@ Tests use temporary database files. They cover concurrent initialization, persis
 
 Upload the contents of the extracted CampusWalk folder to the repository root, including the hidden .streamlit folder. The release contains public map data. On first launch the app creates its SQLite file and imports those routes. No API keys are needed. In Streamlit Community Cloud, select that repository, its branch and `app.py` (or `CampusWalk/app.py` if uploaded as a subfolder). Use the repository URL and deployed app URL for Classroom. The source CSV files are included in Git; the runtime database is excluded to keep real submissions out of source control.
 
-The local database persists as long as its file is retained. A hosted instance with temporary storage can lose new recordings when rebuilt. On a host with persistent storage, point `CAMPUSWALK_DB` to a writable file on that volume.
+By default each browser session gets its own temporary database. Download your walks before closing the session. For a trusted single-user installation, set `CAMPUSWALK_DB` to an absolute path outside the checkout. This opts into shared, persistent storage. Every visitor to that instance can see all saved routes, times and dates. Existing database files are left intact.
 
 ## Block and gate measurements 
 
@@ -70,3 +70,9 @@ The 42 directions cover all ordered pairs among Main Gate, Blocks I to IV, Centr
 The seven coordinates and their source objects are in data/block_points.csv. Block I and Gate 1 use mapped nodes. Central Block, Auditorium Block and Block II use the mean of the distinct outer-ring vertices of their building footprint (closing vertex omitted). The planner uses their latitude and longitude to calculate an approximate straight-line distance rounded to the nearest ten metres. Departure time uses a recorded walk or the Google walking estimate.
 
 Sources include the [CHRIST student handbook, Main Gate / Gate 1](https://ncr.christuniversity.in/uploads/cmsmenu/Student%20Handbook%202025-26_For%20the%20website_20250723045801.pdf), [Convergence campus plan](https://christuniversity.in/uploads/activities/Convergence2023_20230318095505.pdf) and [OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright).
+
+## Compare walking times
+
+Open **Compare routes** to see the median time for the selected route. With ten or more matching walks, the page shows the 90th percentile to help plan for slower trips. With fewer walks it reports the longest observation. The chart shows up to 50 recent observations, while the metrics use all matching walks.
+
+Expand the table below the comparison chart to download mapped distances or aggregated walk times as CSV.

@@ -1,14 +1,23 @@
 import logging
+import os
+import tempfile
 import sqlite3
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-from core.database import initialize, read_map_routes
+from core.database import initialize, read_map_routes, session_database
 from walks import LANDMARKS
 
 st.set_page_config(page_title="CampusWalk · CHRIST Central Campus", page_icon="👟", layout="centered")
+shared_storage = bool(os.environ.get("CAMPUSWALK_DB"))
+if not shared_storage:
+    if "walk_storage" not in st.session_state:
+        st.session_state.walk_storage = tempfile.TemporaryDirectory(prefix="campuswalk-")
+    session_database.set(Path(st.session_state.walk_storage.name) / "walks.sqlite3")
+else:
+    session_database.set(None)
 st.html(Path(__file__).with_name("style.css"))
 
 plan_page = st.Page("views/planner.py", title="Plan a walk", icon=":material/directions_walk:", default=True)
@@ -18,7 +27,7 @@ db_page = st.Page("views/database.py", title="Walk database", icon=":material/da
 directory = st.Page("views/landmarks.py", title="Campus landmarks", icon=":material/location_on:", url_path="landmarks")
 page = st.navigation([plan_page, record_page, compare_page, directory, db_page])
 st.sidebar.title("CampusWalk")
-st.sidebar.caption("Plan your walk, compare routes or share a timing.")
+st.sidebar.caption("Plan your walk, compare routes or record a timing.")
 
 
 st.html("""<header class="walkhead"><div class="brandline">CHRIST · BENGALURU CENTRAL CAMPUS</div>

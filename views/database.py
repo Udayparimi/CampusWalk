@@ -3,7 +3,7 @@ import streamlit as st
 from core.database import check_database, read_map_routes, read_walks
 
 st.header("Walk database")
-st.write("CampusWalk saves anonymous timings to a local SQLite file. Each saved walk can help the next student plan the same route.")
+st.write("CampusWalk uses SQLite to calculate route estimates from saved timings.")
 rows = read_walks()
 a, b, c = st.columns(3)
 routes = read_map_routes()

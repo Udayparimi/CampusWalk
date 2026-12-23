@@ -11,6 +11,17 @@ st.subheader("How consistent is this walk?")
 if current.empty:
     st.info("Record this route to see its walking times here.")
 else:
+    timings = current["minutes"]
+    typical, slower = timings.quantile([0.5, 0.9])
+    a, b, c = st.columns(3)
+    a.metric("Walks", len(timings))
+    b.metric("Median time", f"{typical:.1f} min")
+    if len(timings) >= 10:
+        c.metric("90th percentile", f"{slower:.1f} min")
+        st.caption("About nine in ten recorded walks took this long or less. Future times may vary.")
+    else:
+        c.metric("Longest walk", f"{timings.max():.1f} min")
+        st.caption("The 90th percentile appears after ten walks. These figures use all matching timings.")
     points = current.tail(50).reset_index(drop=True).copy()
     points["Walk"] = points.index + 1
     dots = alt.Chart(points).mark_circle(size=150, color="#99d6ee").encode(
@@ -44,3 +55,10 @@ bars = alt.Chart(summary).mark_bar(color="#bddc74", cornerRadiusEnd=4).encode(
     y=alt.Y("Route:N", sort="-x", title=None, axis=alt.Axis(labelLimit=155)),
     tooltip=tips)
 st.altair_chart(bars, width="stretch")
+
+columns = ["Route", "metres", "minutes", "checked_on"] if source == "Map distances" else ["Route", "Median", "Walks"]
+with st.expander("View and download route comparison"):
+    comparison = summary[columns].sort_values(measure, kind="stable")
+    st.dataframe(comparison, hide_index=True, width="stretch")
+    st.download_button("Download comparison CSV", comparison.to_csv(index=False).encode("utf-8-sig"),
+                       file_name="route-comparison.csv", mime="text/csv")

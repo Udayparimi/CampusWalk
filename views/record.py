@@ -1,4 +1,5 @@
 from datetime import date
+import os
 
 import streamlit as st
 
@@ -8,7 +9,10 @@ from walks import route_walks
 start, finish = st.session_state.route_start, st.session_state.route_finish
 st.subheader("How long did your walk take?")
 st.write(f"Time your walk from **{start}** to **{finish}**, then enter the result.")
-st.caption("Everyone who opens this dashboard can view and download the route, minutes and date you save.")
+if os.environ.get("CAMPUSWALK_DB"):
+    st.warning("Shared storage is enabled. Other visitors can view and download saved routes, minutes and dates.")
+else:
+    st.caption("Walks are private to this session. Download them before leaving to keep a copy.")
 with st.form(f"record_walk_{start}_{finish}", clear_on_submit=True):
     a, b = st.columns(2)
     minutes = a.number_input("Walking time (whole minutes)", 1, 240, value=None, placeholder="Enter minutes")
