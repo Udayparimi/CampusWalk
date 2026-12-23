@@ -5,7 +5,15 @@
 
 CampusWalk answers “When should I leave for my next class?” Choose two landmarks to see their building areas on the university plan and open walking directions. Leave at estimates an arrival time. Arrive by works backwards and optionally allows extra minutes. Both time fields start empty.
 
-Live Streamlit dashboard — campuswalk-christ-central.streamlit.app
+**Review build** · These instructions describe `codex/private-session-analytics`. The default branch and previously hosted Streamlit app may differ. No deployment is required.
+
+<a href="docs/review/desktop.webp"><img width="75%" src="docs/review/desktop.webp" alt="Walking distances for routes starting at the Knowledge Centre"></a> <a href="docs/review/mobile.webp"><img width="22%" src="docs/review/mobile.webp" alt="Leave at 9:57 AM to arrive by 10 AM"></a>
+
+*Local route comparison and a timed planner result using the bundled estimates · [Desktop](docs/review/desktop.webp) · [Mobile](docs/review/mobile.webp)*
+
+## Try a timed journey
+
+In a new session choose Knowledge Centre → KE Auditorium, select **Arrive by**, enter **10:00 AM** and set the buffer to zero. The three-minute mapped estimate gives **9:57 AM**. Record an example walk in the same direction, then return to the planner to see which source it uses. The app has no live positioning or turn-by-turn instructions.
 
 ## Before recording a walk
 
@@ -13,12 +21,15 @@ Dates use Bengaluru time (Asia/Kolkata). An open form keeps the date you selecte
 
 ## Run locally
 
-Extract the submission ZIP. Open a terminal inside the folder containing `app.py`. Use Python 3.11 or newer; this project was tested with Python 3.14.
+Use Git and Python 3.12. If you already have the review branch, skip the clone and change into its root.
 
 ```sh
-python -m pip install --upgrade pip
+git clone --single-branch --branch codex/private-session-analytics https://github.com/Udayparimi/CampusWalk.git
+cd CampusWalk
+python -m venv .venv
+# Activate with source .venv/bin/activate on POSIX or .venv\Scripts\Activate.ps1 on PowerShell
 python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
 Open the local URL printed by Streamlit. Use the sidebar to switch between **Plan a walk**, **Record a walk**, **Compare routes**, **Campus landmarks**, and **Walk database**. On a small screen, the arrows in the top-left corner open the sidebar.
@@ -39,7 +50,6 @@ The **Campus landmarks** page lists 19 places with map links. Nine rows open map
 - The [OpenStreetMap Central Block footprint](https://www.openstreetmap.org/way/223373723) and [Auditorium Block footprint](https://www.openstreetmap.org/way/313393159) did not establish connected entrance points. The app uses both named venues and documented building reference points for Google Maps directions. Generic block searches that resolved to the university as a whole, a different campus, or ambiguous access points were excluded.
 - An organiser can add another sourced direction once its endpoints, walking distance and link are confirmed. No timing or distance has been inferred from the illustrations or building areas.
 
-
 ## Project structure and lab concepts
 
 | File or folder | Role |
@@ -53,19 +63,13 @@ The **Campus landmarks** page lists 19 places with map links. Nine rows open map
 
 ## Verification
 
-From the project folder run:
+Run the tests from the project root.
 
 ```sh
 python -m unittest discover -s tests -v
 ```
 
 Tests use temporary database files. They cover concurrent initialization, persistence in a new process, validation, reverse directions, empty routes, midnight departures and the record-to-planner-to-graphs-to-database flow.
-
-## Submission and hosting
-
-Upload the contents of the extracted CampusWalk folder to the repository root, including the hidden .streamlit folder. The release contains public map data. On first launch the app creates its SQLite file and imports those routes. No API keys are needed. In Streamlit Community Cloud, select that repository, its branch and `app.py` (or `CampusWalk/app.py` if uploaded as a subfolder). Use the repository URL and deployed app URL for Classroom. The source CSV files are included in Git; the runtime database is excluded to keep real submissions out of source control.
-
-By default each browser session gets its own temporary database. Download your walks before closing the session. For a trusted single-user installation, set `CAMPUSWALK_DB` to an absolute path outside the checkout. This opts into shared, persistent storage. Every visitor to that instance can see all saved routes, times and dates. Existing database files are left intact.
 
 ## Block and gate measurements 
 
@@ -84,3 +88,13 @@ Expand the table below the comparison chart to download mapped distances or aggr
 ## Interface notes
 
 The small header mark is an original isometric illustration, not a route or a building location. The campus plan retains its existing source and attribution. Only mapped data and submitted walks inform the planner.
+
+## Private use and recovery
+
+Follow the [operations guide](OPERATIONS.md) for single-operator HTTPS access, persistent SQLite backups and the restore drill. Session-only records vanish with the session and are excluded from server backups. Protect exported walking dates and timings.
+
+**Next step** · Recheck mapped routes after campus access changes and collect more observations before drawing conclusions about slower journeys.
+
+### Media and license
+
+The screenshots show this project running locally. The isometric mark is original. The campus plan is attributed to CHRIST and has separate reuse terms. See the map sources above for attribution. Dependencies retain their own licenses. No standalone project license is included. Ask the author before redistribution.

@@ -12,3 +12,12 @@ data/*.sqlite3*
 *.db-*
 *.sqlite
 *.sqlite-*
+!.env.example
+*.key
+*.pem
+*.enc
+*.pfx
+*.p12
+*.dump
+*.bak
+ops/private/
