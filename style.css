@@ -105,3 +105,5 @@
 .campus-mark {aspect-ratio:2.1;background-repeat:no-repeat;background-size:contain;background-position:center;}
 [data-testid="stCaptionContainer"] p {color:#b9cec4;}
 @media(max-width:600px){.pass {display:flex;flex-direction:column}.pass .stub{padding:.55rem .9rem}.pass .stub strong{font-size:1.1rem}}
+
+.scope-note {color:#d2e3da;font-size:.9rem;line-height:1.5;}

@@ -55,9 +55,9 @@ try:
                         format_func=lambda place: f"{place} · mapped" if place in mapped else place)
     if page.url_path != "landmarks":
         if shared_storage:
-            st.caption("Shared database · Everyone with access can see recorded routes, minutes and dates.")
+            st.html('<div class="scope-note">Shared database · Everyone with access can see recorded routes, minutes and dates.</div>')
         else:
-            st.caption("Private session · Export walks before leaving. Records expire with this session.")
+            st.html('<div class="scope-note">Private session · Export walks before leaving. Records expire with this session.</div>')
     page.run()
 except (OSError, sqlite3.Error, pd.errors.DatabaseError):
     logging.exception("CampusWalk storage error")
