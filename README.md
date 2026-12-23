@@ -80,3 +80,7 @@ Sources include the [CHRIST student handbook, Main Gate / Gate 1](https://ncr.ch
 Open **Compare routes** to see the median time for the selected route. With ten or more matching walks, the page shows the 90th percentile to help plan for slower trips. With fewer walks it reports the longest observation. The chart shows up to 50 recent observations, while the metrics use all matching walks.
 
 Expand the table below the comparison chart to download mapped distances or aggregated walk times as CSV.
+
+## Interface notes
+
+The small header mark is an original isometric illustration, not a route or a building location. The campus plan retains its existing source and attribution. Only mapped data and submitted walks inform the planner.

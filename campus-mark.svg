@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="campus-mark" viewBox="0 0 210 100" aria-hidden="true" fill="none">
+<path d="M6 72 112 21l92 42-104 36z" fill="#32604f"/>
+<g stroke="#113b32" stroke-width="1.5" stroke-linejoin="round">
+<path d="M37 53v20l37 16V68z" fill="#88b299"/><path d="M74 68v21l75-35V34z" fill="#699c86"/>
+<path d="M37 53l77-34 35 15-75 34Z" fill="#deedbf"/>
+<path d="M98 29v32l33 14V44Z" fill="#a5c795"/><path d="M131 44v31l36-16V28z" fill="#71a68a"/>
+<path d="M98 29l34-16 35 15-36 16Z" fill="#eff4cf"/>
+<path d="M43 61l24 10m-24-4 24 10m38-38 19 8m-19-1 19 8m-19-1 19 8m15-13 20-10m-20 17 20-10m-20 17 20-10"/>
+</g><g fill="#d0ef92"><circle cx="22" cy="61" r="7"/><circle cx="180" cy="61" r="8"/>
+<path d="M75 7a11 11 0 1 0-22 0c0 10 11 21 11 21S75 17 75 7Z" transform="translate(0 7)"/></g>
+<circle cx="64" cy="14" r="4" fill="#143f34"/></svg>

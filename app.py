@@ -1,4 +1,5 @@
 import logging
+from base64 import b64encode
 import os
 import tempfile
 import sqlite3
@@ -10,7 +11,7 @@ import streamlit as st
 from core.database import initialize, read_map_routes, session_database
 from walks import LANDMARKS
 
-st.set_page_config(page_title="CampusWalk · CHRIST Central Campus", page_icon="👟", layout="centered")
+st.set_page_config(page_title="CampusWalk · CHRIST Central Campus", page_icon="👟", layout="wide")
 shared_storage = bool(os.environ.get("CAMPUSWALK_DB"))
 if not shared_storage:
     if "walk_storage" not in st.session_state:
@@ -30,9 +31,10 @@ st.sidebar.title("CampusWalk")
 st.sidebar.caption("Plan your walk, compare routes or record a timing.")
 
 
-st.html("""<header class="walkhead"><div class="brandline">CHRIST · BENGALURU CENTRAL CAMPUS</div>
-<h1>CampusWalk</h1><p>Pick your campus stops, check the walk and plan your time.</p>
-<div class="track" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i></div></header>""")
+mark = b64encode(Path(__file__).with_name("campus-mark.svg").read_bytes()).decode("ascii")
+st.html(f"""<header class="walkhead"><div class="brandline">CHRIST · BENGALURU CENTRAL CAMPUS</div>
+<h1>CampusWalk</h1><p>Plan a walk between campus landmarks.</p>
+<div class="campus-mark" style="background-image:url(data:image/svg+xml;base64,{mark})" aria-hidden="true"></div></header>""")
 try:
     if page.url_path == "landmarks":
         # Keep the route when its widgets are off screen.
@@ -42,19 +44,20 @@ try:
     else:
         initialize()
         routes = read_map_routes()
-        a, b = st.columns(2)
-        start = a.selectbox("Walk from", LANDMARKS, key="route_start")
-        mapped = set(routes.loc[routes.start == start, "finish"])
-        destinations = sorted((p for p in LANDMARKS if p != start), key=lambda p: p not in mapped)
-        if st.session_state.get("route_finish") not in destinations:
-            st.session_state.route_finish = destinations[0]
-        b.selectbox("Walk to", destinations, key="route_finish",
-                    format_func=lambda place: f"{place} · mapped" if place in mapped else place)
+        with st.container(border=True, key="route_panel"):
+            a, b = st.columns(2)
+            start = a.selectbox("A  ·  Walk from", LANDMARKS, key="route_start")
+            mapped = set(routes.loc[routes.start == start, "finish"])
+            destinations = sorted((p for p in LANDMARKS if p != start), key=lambda p: p not in mapped)
+            if st.session_state.get("route_finish") not in destinations:
+                st.session_state.route_finish = destinations[0]
+            b.selectbox("B  ·  Walk to", destinations, key="route_finish",
+                        format_func=lambda place: f"{place} · mapped" if place in mapped else place)
     if page.url_path != "landmarks":
         if shared_storage:
             st.caption("Shared database · Everyone with access can see recorded routes, minutes and dates.")
         else:
-            st.caption("Private session · Walks disappear when the session ends. Export them from Walk database before leaving.")
+            st.caption("Private session · Export walks before leaving. Records expire with this session.")
     page.run()
 except (OSError, sqlite3.Error, pd.errors.DatabaseError):
     logging.exception("CampusWalk storage error")
