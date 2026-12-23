@@ -5,7 +5,7 @@
 
 CampusWalk answers “When should I leave for my next class?” Choose two landmarks to see their building areas on the university plan and open walking directions. Leave at estimates an arrival time. Arrive by works backwards and optionally allows extra minutes. Both time fields start empty.
 
-**Review build** · These instructions describe `codex/private-session-analytics`. The default branch and previously hosted Streamlit app may differ. No deployment is required.
+**Before saving** · The 54 map estimates ship with the application. New walk records are private to your current session by default. Download recorded walks before leaving or refreshing. Never put real journey histories in Git.
 
 <a href="docs/review/desktop.webp"><img width="75%" src="docs/review/desktop.webp" alt="Walking distances for routes starting at the Knowledge Centre"></a> <a href="docs/review/mobile.webp"><img width="22%" src="docs/review/mobile.webp" alt="Leave at 9:57 AM to arrive by 10 AM"></a>
 
@@ -21,10 +21,10 @@ Dates use Bengaluru time (Asia/Kolkata). An open form keeps the date you selecte
 
 ## Run locally
 
-Use Git and Python 3.12. If you already have the review branch, skip the clone and change into its root.
+Use Git and Python 3.12. If you already cloned the repository, open its root directory and start with the virtual environment.
 
 ```sh
-git clone --single-branch --branch codex/private-session-analytics https://github.com/Udayparimi/CampusWalk.git
+git clone --single-branch --branch main https://github.com/Udayparimi/CampusWalk.git
 cd CampusWalk
 python -m venv .venv
 # Activate with source .venv/bin/activate on POSIX or .venv\Scripts\Activate.ps1 on PowerShell
@@ -88,6 +88,12 @@ Expand the table below the comparison chart to download mapped distances or aggr
 ## Interface notes
 
 The small header mark is an original isometric illustration, not a route or a building location. The campus plan retains its existing source and attribution. Only mapped data and submitted walks inform the planner.
+
+## Existing installations
+
+Earlier builds may store records in `data/campuswalk.sqlite3` or at an explicitly configured path. The default private session starts separately and does not import or erase the old file. Replacing the host or its storage can still lose local files.
+
+Before rebuilding a host with saved walks, pause writes and create a consistent, encrypted backup outside the checkout. Use **Walk database → Recorded** with the direction filter cleared to export visible observations as an additional private CSV. Restore the complete SQLite snapshot to a fresh private path, check integrity and compare the record count before switching. Keep the original intact and never upload the database or export to GitHub. A persistent path is appropriate only for a trusted single-operator instance because every visitor to that instance shares its contents.
 
 ## Private use and recovery
 
